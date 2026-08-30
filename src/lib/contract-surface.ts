@@ -4,6 +4,10 @@ export const contractSurface = {
   reference: "Orbital Frequency broadcast system",
   methods: [
   {
+    "name": "configure_transcription_authority",
+    "readonly": false
+  },
+  {
     "name": "author_cue_campaign",
     "readonly": false
   },
@@ -20,6 +24,10 @@ export const contractSurface = {
     "readonly": false
   },
   {
+    "name": "attest_audio_transcript",
+    "readonly": false
+  },
+  {
     "name": "run_cue_automaton",
     "readonly": false
   },
@@ -32,6 +40,10 @@ export const contractSurface = {
     "readonly": false
   },
   {
+    "name": "read_transcription_authority",
+    "readonly": true
+  },
+  {
     "name": "read_cue_automaton",
     "readonly": true
   },
@@ -41,6 +53,10 @@ export const contractSurface = {
   },
   {
     "name": "read_tape_history",
+    "readonly": true
+  },
+  {
+    "name": "read_invoice_gate",
     "readonly": true
   }
 ]

@@ -7,7 +7,7 @@ export const appSpec = {
   "brand": "AdVerbatim",
   "kicker": "Broadcast cue compliance",
   "headline": "The contract is heard in every cue.",
-  "description": "Author sponsor cue rules, publish episode tapes, and let GenLayer align the actual audio and transcript before an invoice is allowed through the gate.",
+  "description": "Anchor immutable episode media, bind an independent authority transcript to its SHA-256, and let GenLayer verify every cue before an invoice can pass.",
   "workspace": "Aircheck console",
   "workspaceCopy": "Move from campaign script to timed cue automaton, episode alignment, makegood tape, and invoice release.",
   "primary": "Tune the console",
@@ -25,7 +25,7 @@ export const appSpec = {
     [
       "TAPE",
       "Run the aircheck",
-      "Publish audio and transcript for validator alignment."
+      "Pin immutable audio and obtain an independent authority transcript."
     ],
     [
       "GATE",
@@ -35,7 +35,7 @@ export const appSpec = {
   ],
   "stats": [
     [
-      "7",
+      "9",
       "broadcast writes"
     ],
     [
@@ -50,6 +50,16 @@ export const appSpec = {
 } as const;
 
 export const writeActions = [
+  {
+    "name": "configure_transcription_authority",
+    "label": "Configure authority",
+    "description": "Set the independent wallet and key fingerprint allowed to attest audio-derived transcripts.",
+    "fields": [
+      { "name": "authority", "label": "Authority wallet", "type": "str" },
+      { "name": "authority_label", "label": "Authority name", "type": "str" },
+      { "name": "authority_key_fingerprint", "label": "Authority key SHA-256", "type": "str" }
+    ]
+  },
   {
     "name": "author_cue_campaign",
     "label": "Author campaign",
@@ -124,7 +134,7 @@ export const writeActions = [
   {
     "name": "publish_episode_tape",
     "label": "Publish episode tape",
-    "description": "Attach episode audio and transcript.",
+    "description": "Anchor the immutable episode audio before any transcript is accepted.",
     "fields": [
       {
         "name": "episode_id",
@@ -147,10 +157,22 @@ export const writeActions = [
         "type": "str"
       },
       {
-        "name": "transcript_url",
-        "label": "Transcript URL",
+        "name": "audio_sha256",
+        "label": "Audio SHA-256",
         "type": "str"
       }
+    ]
+  },
+  {
+    "name": "attest_audio_transcript",
+    "label": "Attest transcript",
+    "description": "Authority-only binding of an audio-derived transcript to the pinned media hash.",
+    "fields": [
+      { "name": "episode_id", "label": "Episode ID", "type": "str" },
+      { "name": "audio_sha256", "label": "Audio SHA-256", "type": "str" },
+      { "name": "transcript", "label": "Authority transcript", "type": "str" },
+      { "name": "transcript_sha256", "label": "Transcript SHA-256", "type": "str" },
+      { "name": "provider_job_id", "label": "Provider job ID", "type": "str" }
     ]
   },
   {
@@ -181,8 +203,8 @@ export const writeActions = [
         "type": "str"
       },
       {
-        "name": "transcript_url",
-        "label": "Corrected transcript URL",
+        "name": "audio_sha256",
+        "label": "Corrected audio SHA-256",
         "type": "str"
       }
     ]
@@ -206,6 +228,11 @@ export const writeActions = [
   }
 ] as const satisfies readonly WriteAction[];
 export const readActions = [
+  {
+    "name": "read_transcription_authority",
+    "label": "Transcription authority",
+    "fields": []
+  },
   {
     "name": "read_cue_automaton",
     "label": "Cue automaton",
@@ -237,6 +264,13 @@ export const readActions = [
         "label": "Episode ID",
         "type": "str"
       }
+    ]
+  },
+  {
+    "name": "read_invoice_gate",
+    "label": "Invoice gate proof",
+    "fields": [
+      { "name": "episode_id", "label": "Episode ID", "type": "str" }
     ]
   }
 ] as const satisfies readonly ReadAction[];

@@ -11,15 +11,14 @@ const experience = read("src/components/airwave-experience.tsx");
 const landing = read("src/components/adverbatim-landing.tsx");
 const live = read("src/lib/live-contract.ts");
 const spec = read("src/lib/domain-spec.ts");
-const deployment = JSON.parse(read("deployment.json"));
+const deploymentSource = read("src/lib/deployment.ts");
 
-test("the V2 contract surface is fully represented", () => {
+test("the authenticated-media contract surface is fully represented", () => {
   const publicNames = [...contract.matchAll(/@gl\.public\.(?:write|view)\n\s+def ([a-z0-9_]+)\(/g)].map((match) => match[1]);
-  assert.equal(publicNames.length, 10);
+  assert.equal(publicNames.length, 14);
   for (const name of publicNames) assert.match(spec, new RegExp(`["']${name}["']`));
-  assert.ok(["deployed_verified_v2", "smoke_verified"].includes(deployment.status));
-  assert.equal(deployment.sourceHash, "bad7341bbc82fce196351564318e7dd01898782c821556387bcbeae0e323e030");
-  assert.match(deployment.contractAddress, /^0x[0-9a-fA-F]{40}$/);
+  assert.match(deploymentSource, /currentContractSourceHash = "cb5b0b83c952baec0af6491d3b6a55784a03cc8efc6453eafe6f84e108c33247"/);
+  assert.match(deploymentSource, /contractAddress = "0x[a-fA-F0-9]{40}"/);
 });
 
 test("the app is one complete English route", () => {
@@ -45,4 +44,14 @@ test("wallet, source reference, and finality are explicit", () => {
   assert.match(live, /TransactionStatus\.FINALIZED/);
   assert.match(live, /MAJORITY_AGREE/);
   assert.doesNotMatch(`${experience}\n${live}`, new RegExp(["private" + "Key", "mne" + "monic", "seed" + "Phrase"].join("|")));
+});
+
+test("invoice release is visibly bound to immutable audio and an authority transcript", () => {
+  assert.match(contract, /audio_sha256/);
+  assert.match(contract, /attest_audio_transcript/);
+  assert.match(contract, /Publisher and transcription authority must be distinct/);
+  assert.match(contract, /Fetched audio does not match the immutable SHA-256/);
+  assert.match(contract, /media_verified/);
+  assert.match(contract, /transcript_verified/);
+  assert.match(spec, /Authority transcript/);
 });

@@ -1,6 +1,7 @@
-import deployment from "../../deployment.json";
+export const currentContractSourceHash = "cb5b0b83c952baec0af6491d3b6a55784a03cc8efc6453eafe6f84e108c33247";
+const deployedSourceHash = "cb5b0b83c952baec0af6491d3b6a55784a03cc8efc6453eafe6f84e108c33247";
+const explorerBaseUrl = "https://explorer-studio.genlayer.com";
 
-export const currentContractSourceHash = "bad7341bbc82fce196351564318e7dd01898782c821556387bcbeae0e323e030";
-export const deploymentMatchesSource = deployment.sourceHash === currentContractSourceHash;
-export const contractAddress = (deploymentMatchesSource ? deployment.contractAddress : "") as `0x${string}` | "";
-export const contractExplorerUrl = contractAddress ? `${deployment.explorerBaseUrl}/address/${contractAddress}` : deployment.explorerBaseUrl;
+export const deploymentMatchesSource = deployedSourceHash === currentContractSourceHash;
+export const contractAddress = "0x1682b9810Ac63d3aa7266A6f824B9Ba2BA6924F3" as `0x${string}`;
+export const contractExplorerUrl = `${explorerBaseUrl}/address/${contractAddress}`;

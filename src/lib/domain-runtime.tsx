@@ -52,6 +52,9 @@ export function ContractField({ prefix, field, value, onChange }: { prefix: stri
     <label className={`${prefix}-field ${prefix}-toggle`}><span>{field.label}</span><button type="button" role="switch" aria-checked={value === "true"} onClick={() => onChange(value === "true" ? "false" : "true")}><i /><b>{value === "true" ? "Yes" : "No"}</b></button></label>
   );
   const isUrl = field.name.includes("url");
+  if (field.name === "transcript") return (
+    <label className={`${prefix}-field`}><span>{field.label}</span><textarea rows={5} value={value} onChange={(event) => onChange(event.target.value)} placeholder="[00:12] Authority-derived transcript…" required /></label>
+  );
   return (
     <label className={`${prefix}-field`}><span>{field.label}</span><input type={field.type === "u256" ? "number" : isUrl ? "url" : "text"} min={field.type === "u256" ? "0" : undefined} value={value} onChange={(event) => onChange(event.target.value)} placeholder={isUrl ? "https://" : field.type === "u256" ? "0" : field.label} required /></label>
   );
